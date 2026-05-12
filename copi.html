@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>School Project: Form Validation & Inheritance Example</title>
+  <!-- Internal CSS for styling -->
+  <style>
+    body {
+      background: #f7fafc;
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+    .container {
+      background: #fff;
+      max-width: 400px;
+      margin: 60px auto 0 auto;
+      padding: 30px 30px 24px 30px;
+      border-radius: 10px;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+    }
+    h2 {
+      text-align: center;
+      color: #22264b;
+      margin-bottom: 24px;
+      font-size: 28px;
+    }
+    label {
+      margin-bottom: 6px;
+      display: block;
+      color: #19335a;
+      font-size: 16px;
+    }
+    input[type="text"],
+    input[type="email"] {
+      width: 100%;
+      padding: 9px 8px;
+      margin-bottom: 16px;
+      border: 1px solid #b6becb;
+      border-radius: 5px;
+      font-size: 16px;
+      background: #f4f6fb;
+    }
+    button {
+      width: 100%;
+      padding: 10px 0;
+      border: none;
+      border-radius: 5px;
+      font-size: 16px;
+      margin-top: 6px;
+      cursor: pointer;
+      transition: background 0.2s;
+      font-weight: bold;
+    }
+    .submit-btn {
+      background: #367bc5;
+      color: #fff;
+    }
+    .submit-btn:hover {
+      background: #285a91;
+    }
+    .welcome-btn {
+      background: #e2eafc;
+      color: #22264b;
+      margin-top: 20px;
+    }
+    .welcome-btn:hover {
+      background: #b9d6f2;
+    }
+    .alert {
+      margin-top: 15px;
+      padding: 10px;
+      border-radius: 5px;
+      color: #fff;
+      background: #e57373;
+      text-align: center;
+      display: none;
+    }
+    .success {
+      background: #43aa8b !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>School Registration Form</h2>
+    <!-- Registration Form -->
+    <form id="registrationForm" autocomplete="off">
+      <label for="name">Name</label>
+      <input type="text" id="name" placeholder="Enter your name">
+
+      <label for="email">Email</label>
+      <input type="email" id="email" placeholder="Enter your email">
+
+      <button type="submit" class="submit-btn">Submit</button>
+    </form>
+
+    <!-- Alert message area -->
+    <div class="alert" id="alertMsg"></div>
+
+    <!-- Welcome Button using inheritance below -->
+    <button class="welcome-btn" id="welcomeBtn">Show Welcome Message</button>
+  </div>
+
+  <!-- Internal JavaScript -->
+  <script>
+    // --------- FORM VALIDATION ---------
+    // Get elements we need
+    const form = document.getElementById('registrationForm');
+    const alertMsg = document.getElementById('alertMsg');
+
+    // Validate email using regex
+    function isValidEmail(email) {
+      // Simple regex for email validation
+      return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+    }
+
+    // Handle form submission
+    form.addEventListener('submit', function(event) {
+      event.preventDefault(); // Prevent form from actually submitting
+
+      // Get input values
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+
+      // Check for empty fields
+      if (!name || !email) {
+        showAlert('Please fill in all fields.', false);
+        return;
+      }
+
+      // Check for valid email
+      if (!isValidEmail(email)) {
+        showAlert('Please enter a valid email address.', false);
+        return;
+      }
+
+      // If everything is OK
+      showAlert('Form submitted successfully!', true);
+
+      // Optional: Reset form fields
+      form.reset();
+    });
+
+    // Show alert message
+    function showAlert(message, isSuccess) {
+      alertMsg.textContent = message;
+      if (isSuccess) {
+        alertMsg.classList.add('success');
+      } else {
+        alertMsg.classList.remove('success');
+      }
+      alertMsg.style.display = 'block';
+
+      // Hide after 2.5 seconds
+      setTimeout(() => {
+        alertMsg.style.display = 'none';
+      }, 2500);
+    }
+
+    // --------- INHERITANCE EXAMPLE ---------
+    // Base button class
+    class Button {
+      constructor(elementId) {
+        this.button = document.getElementById(elementId);
+        // Add click event (this will be overridden by the child class)
+        this.button.onclick = () => this.onClick();
+      }
+      onClick() {
+        // Base behavior: does nothing
+      }
+    }
+
+    // Child class inheriting from Button
+    class WelcomeButton extends Button {
+      constructor(elementId) {
+        super(elementId); // Call parent constructor
+      }
+      onClick() {
+        // Show a welcome message using alert
+        alert('Welcome to our school!');
+      }
+    }
+
+    // Instantiate WelcomeButton for #welcomeBtn
+    const welcomeBtn = new WelcomeButton('welcomeBtn');
+  </script>
+</body>
+</html>
